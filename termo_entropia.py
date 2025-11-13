@@ -1,28 +1,14 @@
 import math
 from collections import Counter, defaultdict
 
-# ------------------------------------------------------------
-# 1) Carregar lista de palavras
-# ------------------------------------------------------------
+palavras = "palavras5.txt"
 
-def carregar_palavras(arquivo):
-    with open(arquivo, "r", encoding="utf-8") as f:
+def carregar_palavras(palavras):
+    with open(palavras, "r", encoding="utf-8") as f:
         palavras = [linha.strip().lower() for linha in f if len(linha.strip()) == 5]
     return palavras
 
-
-# ------------------------------------------------------------
-# 2) Função que gera o feedback do Termo (G, Y, B)
-# ------------------------------------------------------------
-
 def gerar_feedback(palpite, resposta):
-    """
-    Retorna string com:
-      G = letra correta e posição correta
-      Y = letra correta mas posição errada
-      B = letra não aparece
-    Segue exatamente a regra do Termo.
-    """
 
     resultado = ["B"] * 5
     resposta_restante = list(resposta)
@@ -48,15 +34,8 @@ def gerar_feedback(palpite, resposta):
     return "".join(resultado)
 
 
-# ------------------------------------------------------------
-# 3) Calcular entropia de um palpite
-# ------------------------------------------------------------
-
 def calcular_entropia(palpite, respostas):
-    """
-    Para cada palavra-resposta, gera o feedback.
-    Depois, calcula entropia da distribuição de feedbacks.
-    """
+
     padroes = defaultdict(int)
 
     for resp in respostas:
@@ -72,11 +51,6 @@ def calcular_entropia(palpite, respostas):
 
     return entropia
 
-
-# ------------------------------------------------------------
-# 4) Avaliar todas as palavras
-# ------------------------------------------------------------
-
 def avaliar_palavras(palavras):
     resultados = []
 
@@ -91,11 +65,6 @@ def avaliar_palavras(palavras):
             print(f"Processadas {i}/{total} palavras...")
 
     return resultados
-
-
-# ------------------------------------------------------------
-# 5) Código principal
-# ------------------------------------------------------------
 
 def main():
     palavras = carregar_palavras("palavras.txt")
